@@ -51,9 +51,10 @@ public class CacheUtils {
 	
 	public List<String> getCacheKeys(MerchantStore store) throws Exception {
 		
-		  net.sf.ehcache.Cache cacheImpl = (net.sf.ehcache.Cache) cache.getNativeCache();
+		  javax.cache.Cache<Object, Object> cacheImpl = getNativeCache();
 		  List<String> returnKeys = new ArrayList<String>();
-		  for (Object key: cacheImpl.getKeys()) {
+		  for (javax.cache.Cache.Entry<Object, Object> entry: cacheImpl) {
+			  Object key = entry.getKey();
 		    
 			  
 				try {
@@ -77,6 +78,11 @@ public class CacheUtils {
 		return returnKeys;
 	}
 	
+	@SuppressWarnings("unchecked")
+	private javax.cache.Cache<Object, Object> getNativeCache() {
+		return (javax.cache.Cache<Object, Object>) cache.getNativeCache();
+	}
+
 	public void shutDownCache() throws Exception {
 		
 	}
@@ -86,8 +92,9 @@ public class CacheUtils {
 	}
 	
 	public void removeAllFromCache(MerchantStore store) throws Exception {
-		  net.sf.ehcache.Cache cacheImpl = (net.sf.ehcache.Cache) cache.getNativeCache();
-		  for (Object key: cacheImpl.getKeys()) {
+		  javax.cache.Cache<Object, Object> cacheImpl = getNativeCache();
+		  for (javax.cache.Cache.Entry<Object, Object> entry: cacheImpl) {
+				Object key = entry.getKey();
 				try {
 					String sKey = (String)key;
 					
