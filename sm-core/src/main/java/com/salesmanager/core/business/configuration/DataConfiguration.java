@@ -1,5 +1,6 @@
 package com.salesmanager.core.business.configuration;
 
+import java.io.IOException;
 import java.util.Properties;
 
 import jakarta.persistence.EntityManagerFactory;
@@ -9,6 +10,7 @@ import org.springframework.boot.jdbc.DataSourceBuilder;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
@@ -107,6 +109,7 @@ public class DataConfiguration {
         hibernateProperties.setProperty("hibernate.cache.use_query_cache", "true");
         hibernateProperties.setProperty("hibernate.cache.region.factory_class", "org.hibernate.cache.jcache.internal.JCacheRegionFactory");
         hibernateProperties.setProperty("hibernate.javax.cache.provider", "org.ehcache.jsr107.EhcacheCachingProvider");
+        hibernateProperties.setProperty("hibernate.javax.cache.uri", cacheConfigurationUri());
         hibernateProperties.setProperty("hibernate.javax.cache.missing_cache_strategy", "create");
         hibernateProperties.setProperty("hibernate.connection.CharSet", "utf8");
         hibernateProperties.setProperty("hibernate.connection.characterEncoding", "utf8");
@@ -115,6 +118,14 @@ public class DataConfiguration {
         hibernateProperties.setProperty("hibernate.generate_statistics", "false");
         // hibernateProperties.setProperty("hibernate.globally_quoted_identifiers", "true");
         return hibernateProperties;
+    }
+
+    private String cacheConfigurationUri() {
+        try {
+            return new ClassPathResource("spring/ehcache.xml").getURI().toString();
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot resolve spring/ehcache.xml", e);
+        }
     }
 
 	@Bean

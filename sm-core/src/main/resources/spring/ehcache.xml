@@ -6,6 +6,11 @@
 		http://www.ehcache.org/v3 http://www.ehcache.org/schema/ehcache-core-3.10.xsd
 		http://www.ehcache.org/v3/jsr107 http://www.ehcache.org/schema/ehcache-107-ext-3.10.xsd">
 
+	<service>
+		<jsr107:defaults default-template="default" />
+	</service>
+
+	<!-- applies to caches created at runtime, e.g. Hibernate second level cache regions -->
 	<cache-template name="default">
 		<expiry>
 			<ttl unit="seconds">120</ttl>
@@ -13,30 +18,45 @@
 		<heap unit="entries">10000</heap>
 	</cache-template>
 
-	<cache alias="com.shopizer.OBJECT_CACHE" uses-template="default">
+	<cache alias="com.shopizer.OBJECT_CACHE">
 		<expiry>
 			<ttl unit="seconds">1200</ttl>
 		</expiry>
 		<heap unit="entries">10000</heap>
 	</cache>
 
-	<cache alias="store" uses-template="default">
+	<cache alias="store">
+		<expiry>
+			<none />
+		</expiry>
 		<heap unit="entries">1000</heap>
 	</cache>
 
-	<cache alias="countriesMap" uses-template="default">
+	<cache alias="countriesMap">
+		<expiry>
+			<none />
+		</expiry>
 		<heap unit="entries">500</heap>
 	</cache>
 
-	<cache alias="countrByCode" uses-template="default">
+	<cache alias="countrByCode">
+		<expiry>
+			<none />
+		</expiry>
 		<heap unit="entries">300</heap>
 	</cache>
 
-	<cache alias="zoneByCode" uses-template="default">
+	<cache alias="zoneByCode">
+		<expiry>
+			<none />
+		</expiry>
 		<heap unit="entries">800</heap>
 	</cache>
 
-	<cache alias="languageByCode" uses-template="default">
+	<cache alias="languageByCode">
+		<expiry>
+			<none />
+		</expiry>
 		<heap unit="entries">50</heap>
 	</cache>
 
